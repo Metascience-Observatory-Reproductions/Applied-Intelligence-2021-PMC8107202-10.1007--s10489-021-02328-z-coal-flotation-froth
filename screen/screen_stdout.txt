@@ -1,0 +1,2 @@
+1 files -> /home/dan/Dropbox/AAA_METASCIENCE_OBSERVATORY/forensic_metascience_papers/rng_europepmc_screen/10.1007--s10489-021-02328-z/PMC8107202-coal-flotation-froth/screen with 1 workers (GPU) (deep)
+[    3.3s] 1/1 clean=1
