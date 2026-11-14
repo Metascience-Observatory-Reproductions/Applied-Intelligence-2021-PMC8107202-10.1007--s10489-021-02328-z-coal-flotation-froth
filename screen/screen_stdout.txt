@@ -1,2 +1,2 @@
-1 files -> /home/dan/Dropbox/AAA_METASCIENCE_OBSERVATORY/forensic_metascience_papers/rng_europepmc_screen/10.1007--s10489-021-02328-z/ApplIntell-2021-PMC8107202-10.1007--s10489-021-02328-z-coal-flotation-froth/screen with 1 workers (GPU) (deep)
+1 files -> /home/dan/Dropbox/AAA_METASCIENCE_OBSERVATORY/forensic_metascience_papers/rng_europepmc_screen/10.1007--s10489-021-02328-z/Applied-Intelligence-2021-PMC8107202-10.1007--s10489-021-02328-z-coal-flotation-froth/screen with 1 workers (GPU) (deep)
 [    3.3s] 1/1 clean=1
