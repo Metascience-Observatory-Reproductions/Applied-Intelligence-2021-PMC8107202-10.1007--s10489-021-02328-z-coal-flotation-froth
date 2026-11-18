@@ -55,19 +55,61 @@ This MATLAB recipe reproduces both tables. Each block starts from a fresh stream
 blocks of 10 rows (10 images per ratio; the paper doesn't say which block is which ratio).
 
 ```matlab
-% Table 2: one column per dosage ratio
+% Tables 2 and 3 of Cao et al., Applied Intelligence 52:732-752 (2022), from MATLAB's default stream.
+% Every column and every 10-row block restarts the stream (Mersenne Twister, seed 5489).
+
+% Table 2: ash content of clean coal, one column per dosage ratio (column 2:3 is not reproduced)
 rng('default'); ash_13  = 10  + 1.0*rand(10,1);   % ratio 1:3
 rng('default'); ash_053 = 8.5 + 1.5*rand(10,1);   % ratio 0.5:3
 rng('default'); ash_14  = 15  + 3.0*rand(10,1);   % ratio 1:4
 rng('default'); ash_12  = 6.9 + 1.4*rand(10,1);   % ratio 1:2
+T2 = [ash_13 ash_053 ash_14 ash_12];
 
-% Table 3, rows 21-30 (other blocks: other constants and other columns of U, see replay.py)
+% Table 3: columns E, En, I, Re, R, G, B, A, C (N is not reproduced); five blocks of 10 rows
+T3 = NaN(50, 9);
+
+% Rows 1-10
 rng('default'); U = rand(10,5);
-B  = 109 + 12*U(:,1);    G = B - 1 + 0.5*U(:,2);    R = B - 2 + 1.2*U(:,3);
+B  = 91 + 12*U(:,1);     G = B - 1 + 0.5*U(:,2);   R = B - 2 + 2.3*U(:,3);
+A  = 1180 - 106*U(:,1);  C = 168 - 10*U(:,1);
+E  = 0.156 + 0.018*U(:,3);  Re = 0.41 + 0.02*U(:,3);
+En = 2.30 + 0.06*U(:,3);    I  = 0.20 + 0.03*U(:,3);
+T3(1:10,:) = [E En I Re R G B A C];
+
+% Rows 11-20
+rng('default'); U = rand(10,5);
+B  = 86 + 6*U(:,1);      G = B - 1 + 0.2*U(:,2);   R = B - 2 + 0.3*U(:,3);
+A  = 2000 - 300*U(:,1);  C = 330 - 62*U(:,1);
+E  = 0.128 + 0.026*U(:,2);  Re = 0.38 + 0.04*U(:,2);
+En = 2.40 + 0.06*U(:,4);    I  = 0.26 + 0.08*U(:,4);
+T3(11:20,:) = [E En I Re R G B A C];
+
+% Rows 21-30
+rng('default'); U = rand(10,5);
+B  = 109 + 12*U(:,1);    G = B - 1 + 0.5*U(:,2);   R = B - 2 + 1.2*U(:,3);
 A  = 3000 - 900*U(:,1);  C = 264 - 44*U(:,1);
-E  = 0.18 + 0.019*U(:,4);  Re = 0.426 + 0.022*U(:,4);
-En = 2.25 + 0.04*U(:,2);   I  = 0.17 + 0.02*U(:,2);
-% printed with 3 decimals, trailing zeros dropped
+E  = 0.18 + 0.019*U(:,4);   Re = 0.426 + 0.022*U(:,4);
+En = 2.25 + 0.04*U(:,2);    I  = 0.17 + 0.02*U(:,2);
+T3(21:30,:) = [E En I Re R G B A C];
+
+% Rows 31-40
+rng('default'); U = rand(10,5);
+B  = 88 - 8*U(:,1);      G = B - 1 + 0.2*U(:,2);   R = B - 2 + 0.6*U(:,3);
+A  = 407 - 117*U(:,1);   C = 114 - 39*U(:,1);
+E  = 0.09 + 0.025*U(:,1);   Re = 0.28 + 0.06*U(:,1);
+En = 2.48 + 0.06*U(:,5);    I  = 0.40 + 0.21*U(:,5);
+T3(31:40,:) = [E En I Re R G B A C];
+
+% Rows 41-50 (En is not reproduced here; A and C in rows 44 and 50 are not reproduced)
+rng('default'); U = rand(10,5);
+B  = 116 + 15*U(:,1);    G = B - 1 + 0.6*U(:,2);   R = B - 2 + 2.0*U(:,3);
+A  = 5000 - 850*U(:,1);  C = 500 - 125*U(:,1);
+E  = 0.227 + 0.035*U(:,5);  Re = 0.456 + 0.032*U(:,5);
+I  = 0.15 + 0.02*U(:,1);   En = NaN(10,1);
+T3(41:50,:) = [E En I Re R G B A C];
+
+fprintf('Table 2 (1:3, 0.5:3, 1:4, 1:2)\n');  fprintf('%.3f %.3f %.3f %.3f\n', T2');
+fprintf('Table 3 (E, En, I, Re, R, G, B, A, C)\n');  fprintf('%.3f %.3f %.3f %.3f %.3f %.3f %.3f %.3f %.3f\n', T3');
 ```
 
 - **Table 2.** Columns 1:3, 0.5:3, 1:4 and 1:2 are uniform over 10–11, 8.5–10, 15–18 and 6.9–8.3.
